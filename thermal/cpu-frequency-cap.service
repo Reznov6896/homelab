@@ -1,0 +1,20 @@
+[Unit]
+Description=CPU frequency cap at 80 % (intel_pstate)
+Documentation=https://docs.kernel.org/admin-guide/pm/intel_pstate.html
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Stock paste, 31 Aug 2026, same load:
+#   100 % -> peak 100 C, sustained 95 C, 5,612 throttle events
+#    80 % -> peak  96 C, sustained 80 C,     0 throttle events
+#
+# Not needed against heat since the thermal pad. Kept as a power-saving switch
+# (17 Oct 2026, openssl SHA-256 on 6 threads):
+#   100 % 22.1 W, 80 % 12.2 W and 19 % less throughput.
+ExecStart=/bin/sh -c 'echo 80 > /sys/devices/system/cpu/intel_pstate/max_perf_pct'
+ExecStop=/bin/sh -c 'echo 100 > /sys/devices/system/cpu/intel_pstate/max_perf_pct'
+
+[Install]
+WantedBy=multi-user.target

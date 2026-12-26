@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch the folder where Home Assistant asks for host actions
+
+[Path]
+# The same folder as DIR in /etc/host-actions.conf
+PathChanged=/srv/homeassistant/config/commands
+Unit=host-actions.service
+
+[Install]
+WantedBy=multi-user.target

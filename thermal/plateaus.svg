@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="title">CPU steady-state temperature at equal power, before and after the three changes</title>
+  <desc id="desc">1 thread, about 15 W: 91 °C before, 81 °C after, 10 °C less. 2 threads, about 19 W: 100 °C before, 87 °C after, 13 °C less. 4 threads, about 18 W: 90 °C before, 82 °C after, 8 °C less. 6 threads, about 18 W: 91 °C before, 81 °C after, 10 °C less.</desc>
+  <style>
+    .surface { fill: #fcfcfb; }
+    .ink1 { fill: #0b0b0b; }
+    .ink2 { fill: #52514e; }
+    .muted { fill: #898781; }
+    .grid { stroke: #e1e0d9; }
+    .axis { stroke: #c3c2b7; }
+    .limit { stroke: #898781; }
+    .before { fill: #2a78d6; }
+    .after { fill: #eb6834; }
+    .ring { stroke: #fcfcfb; }
+    @media (prefers-color-scheme: dark) {
+      .surface { fill: #1a1a19; }
+      .ink1 { fill: #ffffff; }
+      .ink2 { fill: #c3c2b7; }
+      .grid { stroke: #2c2c2a; }
+      .axis { stroke: #383835; }
+      .before { fill: #3987e5; }
+      .after { fill: #d95926; }
+      .ring { stroke: #1a1a19; }
+    }
+  </style>
+
+  <rect class="surface" x="0" y="0" width="720" height="300" rx="8"/>
+
+  <text class="ink1" x="24" y="34" font-size="16" font-weight="600">Steady-state temperature at equal power</text>
+  <text class="ink2" x="24" y="54" font-size="12">DXP4800 Plus Pentium Gold 8505 · load on 1 to 6 threads · power from RAPL counters</text>
+
+  <circle class="before ring" cx="30" cy="78" r="5" stroke-width="2"/>
+  <text class="ink2" x="41" y="82" font-size="12">Stock paste (28 Aug 2026)</text>
+  <circle class="after ring" cx="252" cy="78" r="5" stroke-width="2"/>
+  <text class="ink2" x="263" y="82" font-size="12">PTM7950, heatsink re-tightened, SSD pad (13 Sep 2026)</text>
+
+  <g stroke-width="1">
+    <line class="grid" x1="170" y1="100" x2="170" y2="246"/>
+    <line class="grid" x1="257" y1="100" x2="257" y2="246"/>
+    <line class="grid" x1="344.1" y1="100" x2="344.1" y2="246"/>
+    <line class="grid" x1="431.1" y1="100" x2="431.1" y2="246"/>
+    <line class="grid" x1="518.1" y1="100" x2="518.1" y2="246"/>
+    <line class="axis" x1="170" y1="246" x2="640" y2="246"/>
+    <line class="limit" x1="605.2" y1="100" x2="605.2" y2="246" stroke-dasharray="4 4"/>
+  </g>
+  <text class="muted" x="605.2" y="96" font-size="11" text-anchor="middle">100 °C: throttling</text>
+
+  <g font-size="11" text-anchor="middle" class="muted">
+    <text x="170" y="264">75 °C</text>
+    <text x="257" y="264">80 °C</text>
+    <text x="344.1" y="264">85 °C</text>
+    <text x="431.1" y="264">90 °C</text>
+    <text x="518.1" y="264">95 °C</text>
+    <text x="605.2" y="264">100 °C</text>
+  </g>
+
+  <g font-size="12" class="ink2">
+    <text x="24" y="122">1 thread · 15 W</text>
+    <text x="24" y="160">2 threads · 19 W</text>
+    <text x="24" y="198">4 threads · 18 W</text>
+    <text x="24" y="236">6 threads · 18 W</text>
+  </g>
+
+  <g class="axis" stroke-width="2">
+    <line x1="274.4" y1="118" x2="448.5" y2="118"/>
+    <line x1="378.9" y1="156" x2="605.2" y2="156"/>
+    <line x1="291.9" y1="194" x2="431.1" y2="194"/>
+    <line x1="274.4" y1="232" x2="448.5" y2="232"/>
+  </g>
+
+  <g stroke-width="2">
+    <circle class="before ring" cx="448.5" cy="118" r="6"/>
+    <circle class="after ring" cx="274.4" cy="118" r="6"/>
+    <circle class="before ring" cx="605.2" cy="156" r="6"/>
+    <circle class="after ring" cx="378.9" cy="156" r="6"/>
+    <circle class="before ring" cx="431.1" cy="194" r="6"/>
+    <circle class="after ring" cx="291.9" cy="194" r="6"/>
+    <circle class="before ring" cx="448.5" cy="232" r="6"/>
+    <circle class="after ring" cx="274.4" cy="232" r="6"/>
+  </g>
+
+  <g font-size="12" font-weight="600" text-anchor="end" class="ink1">
+    <text x="696" y="122">−10 °C</text>
+    <text x="696" y="160">−13 °C</text>
+    <text x="696" y="198">−8 °C</text>
+    <text x="696" y="236">−10 °C</text>
+  </g>
+
+  <text class="muted" x="24" y="288" font-size="11">One run each. The room was no cooler on 13 Sep.</text>
+</svg>

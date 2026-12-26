@@ -1,0 +1,4 @@
+# Broken on purpose, read by check-units.sh.
+[Service]
+Type=nonsense
+ExecStart=/bin/true

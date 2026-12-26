@@ -1,0 +1,10 @@
+# configuration.yaml of Home Assistant. One line per button, with a name from the list in host-actions.sh.
+shell_command:
+  host_test: "touch /config/commands/test"
+  server_reboot: "touch /config/commands/server-reboot"
+  server_poweroff: "touch /config/commands/server-poweroff"
+  server_firmware: "touch /config/commands/server-firmware"
+  pc_test: "touch /config/commands/pc-test"
+  pc_shutdown: "touch /config/commands/pc-shutdown"
+  pc_reboot: "touch /config/commands/pc-reboot"
+  pc_firmware: "touch /config/commands/pc-firmware"

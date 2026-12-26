@@ -1,0 +1,10 @@
+mode,cap_pct,package_w,throughput_mb_s,temp_median_c,temp_max_c
+idle,100,1.6,,,54
+idle,50,1.1,,,49
+load,100,22.1,10969,90,92
+load,90,16.8,9996,81,82
+load,80,12.2,8916,72,74
+load,70,9.3,7812,65,67
+load,60,6.7,6541,59,61
+load,50,5.3,5497,55,57
+load,100,22.4,10831,90,98

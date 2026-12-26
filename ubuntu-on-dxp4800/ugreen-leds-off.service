@@ -1,0 +1,16 @@
+[Unit]
+Description=Turn off the UGREEN NAS front-panel LEDs
+# ugreen_leds_cli comes from the community project miskcoo/ugreen_leds_controller
+# (MIT), credited in the README; it must be installed beforehand.
+Documentation=https://github.com/miskcoo/ugreen_leds_controller
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# i2c-dev must be loaded: the LEDs live on the i801 SMBus (i2c-1, 0x3a).
+ExecStartPre=/sbin/modprobe i2c-dev
+ExecStart=/usr/local/bin/ugreen_leds_cli all -off
+
+[Install]
+WantedBy=multi-user.target

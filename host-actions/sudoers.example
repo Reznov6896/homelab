@@ -1,0 +1,3 @@
+# /etc/sudoers.d/host-actions, mode 0440. Check it with: visudo -cf <file>
+# The arguments are part of the rule: any other systemctl command still asks for a password.
+admin ALL=(root) NOPASSWD: /usr/bin/systemctl reboot, /usr/bin/systemctl poweroff, /usr/bin/systemctl reboot --firmware-setup

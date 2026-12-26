@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the host actions asked for by Home Assistant
+# Without this, 5 presses in 10 s hit the start limit and every button stays dead
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+User=admin
+Group=admin
+RuntimeDirectory=host-actions
+EnvironmentFile=/etc/host-actions.conf
+ExecStart=/usr/local/bin/host-actions.sh

@@ -1,0 +1,14 @@
+[Unit]
+Description=Bluetooth oximeter to HTTP bridge
+# Bleak opens its D-Bus connection once: started before BlueZ, it never sees the adapter
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+ExecStart=/usr/bin/python3 -u /usr/local/bin/oximeter_bridge.py
+Restart=always
+RestartSec=10
+#Environment=OXIMETER_ADDRESS=
+
+[Install]
+WantedBy=multi-user.target

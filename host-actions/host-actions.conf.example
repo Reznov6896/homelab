@@ -1,0 +1,3 @@
+# /etc/host-actions.conf
+DIR=/srv/homeassistant/config/commands
+PC=admin@windows-pc

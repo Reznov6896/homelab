@@ -1,0 +1,17 @@
+[Unit]
+Description=Turn off every kernel-driven LED
+# Documentation= only accepts URIs (a sentence there is rejected at every boot:
+# "Failed to parse Documentation=... Invalid argument"), so the explanation stays
+# in comments. This unit turns off the LEDs exposed by the kernel under
+# /sys/class/leds; the UGREEN front-panel LEDs go through ugreen_leds_cli
+# (see ugreen-leds-off.service).
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# One shell loop instead of one ExecStart line per LED.
+ExecStart=/bin/sh -c 'for l in /sys/class/leds/*; do [ -e "$l" ] || continue; echo none > "$l/trigger" 2>/dev/null; echo 0 > "$l/brightness" 2>/dev/null; done; exit 0'
+
+[Install]
+WantedBy=multi-user.target

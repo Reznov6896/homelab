@@ -1,0 +1,55 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: "**/*.md"
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # 503 is a busy site, not a dead link. The badge is in .lycheeignore, it only exists once this has run
+          args: --no-progress --max-retries 3 --accept "100..=103,200..=299,503" "**/*.md"
+          fail: true
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: shellcheck -x -s bash ./*/*.sh
+      - run: bash tests/test-run-and-report.sh
+      # as root too: root must not write in a folder that another user controls
+      - run: sudo bash tests/test-run-and-report.sh
+      - run: bash tests/test-host-actions.sh
+      - run: sudo visudo -cf host-actions/sudoers.example
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: bash tests/test-pixel-hash.sh
+      - run: bash tests/test-dns-burst.sh
+      - run: bash tests/test-update-with-rollback.sh
+      - run: bash tests/check-units.sh
+      - run: python3 tests/check_docs.py
+      - run: python3 -m unittest discover -s tests
+      - run: pipx run ruff check .
+
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: pipx install git+https://github.com/Reznov6896/git-privacy-check@v1.0.0
+      - run: git-privacy-check --no-config .
+      # every commit, messages and authors included
+      - run: git-privacy-check --no-config --repo .

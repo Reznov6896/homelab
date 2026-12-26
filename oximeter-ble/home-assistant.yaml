@@ -1,0 +1,19 @@
+# configuration.yaml of Home Assistant, when it runs on the same machine as the bridge (host network).
+rest:
+  - resource: http://127.0.0.1:8102/state
+    scan_interval: 30
+    timeout: 10
+    sensor:
+      - name: Oximeter SpO2
+        unique_id: oximeter_spo2
+        value_template: "{{ value_json.spo2 }}"
+        unit_of_measurement: "%"
+        state_class: measurement
+        # value_json doesn't exist when the bridge is down
+        availability: "{{ value_json is defined and value_json.spo2 is not none }}"
+      - name: Oximeter pulse
+        unique_id: oximeter_pulse
+        value_template: "{{ value_json.pulse }}"
+        unit_of_measurement: bpm
+        state_class: measurement
+        availability: "{{ value_json is defined and value_json.pulse is not none }}"
