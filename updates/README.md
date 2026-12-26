@@ -45,7 +45,7 @@ Limits:
 - It follows the tag of the compose file: `:latest` and `:2` move, `:2.3.1` never does.
 - The health check follows redirects and doesn't verify the HTTPS certificate (`curl -k`), so an app with a self-signed one works, and an expired one isn't reported.
 - It only sees what the health check sees. A feature that breaks behind a working page goes unnoticed.
-- Data copies are never deleted, so clean them up from time to time. Only the image from before the last update is kept, and an update that was rolled back counts too. `dry-run` doesn't touch it.
+- Data copies are never deleted, so clean them up from time to time. The files keep their owners, so that can need `sudo`. Only the image from before the last update is kept, and an update that was rolled back counts too. `dry-run` doesn't touch it.
 - What an app writes outside its volumes and folders goes away with its old container, as with any `docker compose up`, and a rollback doesn't bring it back.
 - A database in another compose project isn't seen or copied, so it stays converted after a rollback. Don't list an app that uses one.
 - Two apps on the same tag: after one is rolled back, `docker compose up -d` in the other one starts the old version too, maybe on newer data. Run the script again first.

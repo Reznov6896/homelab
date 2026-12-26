@@ -36,6 +36,10 @@ set -u
 if ((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] < 404)); then
   echo "bash 4.4 or later is needed, this is $BASH_VERSION. Nothing was run" >&2; exit 1
 fi
+# an older curl has no %{exitcode}: every app would be reported down
+if ! curl -s -o /dev/null -w '%{exitcode}' file:///dev/null 2> /dev/null | grep -qx 0; then
+  echo "curl 7.75 or later is needed. Nothing was run" >&2; exit 1
+fi
 MODE="${1:-}"; CONF="${2:-}"
 case "$MODE" in run | dry-run | probe) ;; *) MODE= ;; esac
 if [ $# -ne 2 ] || [ -z "$MODE" ] || [ ! -r "$CONF" ]; then

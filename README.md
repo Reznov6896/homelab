@@ -2,7 +2,7 @@
 
 [![Checks](https://github.com/Reznov6896/homelab/actions/workflows/checks.yml/badge.svg)](https://github.com/Reznov6896/homelab/actions/workflows/checks.yml)
 
-[`update-with-rollback.sh`](updates/update-with-rollback.sh) updates Docker Compose apps one at a time. If the new version doesn't answer, the old image comes back, and the data from before the update with it. It never deletes anything, and leaves an app alone when it isn't sure it could put it back.
+[`update-with-rollback.sh`](updates/update-with-rollback.sh) updates Docker Compose apps one at a time. If the new version doesn't answer, the old image comes back, and the data from before the update with it. It never deletes a volume, a data folder or an image, and leaves an app alone when it isn't sure it could put it back.
 
 It comes from a home server, a UGREEN DXP4800 Plus NAS running Ubuntu Server, Docker and Home Assistant. The other scripts, measurements and write-ups of that server are here too.
 
@@ -10,7 +10,7 @@ For anyone who runs Docker Compose apps on a Linux machine and wants a failed up
 
 ## Quick start
 
-It needs `bash` 4.4, Docker Compose v2, `curl`, `flock` and `setsid`.
+It needs `bash` 4.4, Docker Compose v2, `curl` 7.75, `flock` and `setsid`.
 
 ```bash
 git clone https://github.com/Reznov6896/homelab.git
@@ -20,7 +20,7 @@ cp apps.example.conf apps.conf              # then list your apps in it, one per
 ./update-with-rollback.sh run apps.conf
 ```
 
-Output of a run on four real apps in a throwaway Docker, where Uptime Kuma 2 fails its health check after converting the database (Compose and app logs left out):
+Output of a run on four real apps in a throwaway Docker, where Uptime Kuma was given a health check that only version 1 passes, to provoke a rollback after the database is converted (Compose and app logs left out):
 
 ```text
 2026-12-25 23:12:42  adguard updated

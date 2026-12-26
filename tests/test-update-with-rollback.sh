@@ -73,6 +73,14 @@ sleep 2; publish 1 good
 docker compose -f "$T/app/compose.yaml" up -d 2> /dev/null; sleep 2
 is "the app of the test runs" "fine, version 1" "$(version)"
 
+# curl before 7.75 prints nothing for %{exitcode}
+mkdir "$T/old"
+# shellcheck disable=SC2016
+printf '#!/bin/sh\nfor a; do case $a in *exitcode*) exit 0 ;; esac; done\nexec %s "$@"\n' "$(command -v curl)" > "$T/old/curl"
+chmod +x "$T/old/curl"
+PATH="$T/old:$PATH" run
+is "an old curl is refused, nothing is run" "1 curl 7.75 or later is needed. Nothing was run" "$code $last"
+
 # --- nothing to do, dry run -------------------------------------------------
 before=$(container)
 run; is "same image: up to date" "0 0 updated, 1 already up to date" "$code $last"
